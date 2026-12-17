@@ -196,5 +196,9 @@ void TieFlightCheckpoint_RebindPointers(void) {
 	}
 
 	pstate.player = &objects[pstate.object_idx];
+	/* The engine never clears the player's craft record, not even after the craft is destroyed, and the
+	 * panel and many other places read it. */
+	if (pstate.object_idx < NUM_CRAFTS)
+		pstate.player->craft_ptr = &crafts[pstate.object_idx];
 	pstate.player_craft = pstate.player->craft_ptr;
 }
